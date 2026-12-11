@@ -83,9 +83,29 @@ class Yatzy:
         counts = Yatzy._counts((d1, d2, d3, d4, d5))
         return 20 if all(counts[face - 1] == 1 for face in range(2, 7)) else 0
 
+    
+    @staticmethod
+    def _find_pair(counts):
+        return next(
+            (face for face, count in enumerate(counts, start=1) if count == 2),
+            None
+        )
+
+    @staticmethod
+    def _find_three_of_a_kind(counts):
+        return next(
+            (face for face, count in enumerate(counts, start=1) if count == 3),
+            None
+        )
+
     @staticmethod
     def fullHouse(d1, d2, d3, d4, d5):
         counts = Yatzy._counts((d1, d2, d3, d4, d5))
-        pair = next((face for face, count in enumerate(counts, start=1) if count == 2), None)
-        triple = next((face for face, count in enumerate(counts, start=1) if count == 3), None)
-        return pair * 2 + triple * 3 if pair and triple else 0
+
+        pair = Yatzy._find_pair(counts)
+        triple = Yatzy._find_three_of_a_kind(counts)
+
+        if pair is None or triple is None:
+            return 0
+
+        return pair * 2 + triple * 3
