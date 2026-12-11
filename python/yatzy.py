@@ -46,10 +46,13 @@ class Yatzy:
     @staticmethod
     def score_pair(d1, d2, d3, d4, d5):
         counts = Yatzy._counts((d1, d2, d3, d4, d5))
-        for face in range(6, 0, -1):
-            if counts[face - 1] == 2:
-                return face * 2
-        return 0
+
+        highest_pair = max(
+            (face for face, count in enumerate(counts, start=1) if count == 2),
+            default=0
+        )
+
+        return highest_pair * 2
 
     @staticmethod
     def two_pair(d1, d2, d3, d4, d5):
