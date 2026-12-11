@@ -31,8 +31,8 @@ class Yatzy:
     def _upper_section_score(dice, face):
         return sum(die for die in dice if die == face)
 
-    def __init__(self, d1, d2, d3, d4, _5):
-        self.dice = [d1, d2, d3, d4, _5]
+    def __init__(self, d1, d2, d3, d4, d5):
+        self.dice = [d1, d2, d3, d4, d5]
 
     def fours(self):
         return self._upper_section_score(self.dice, 4)
@@ -58,8 +58,8 @@ class Yatzy:
         return sum(pairs) * 2 if len(pairs) == 2 else 0
 
     @staticmethod
-    def four_of_a_kind(_1, _2, d3, d4, d5):
-        counts = Yatzy._counts((_1, _2, d3, d4, d5))
+    def four_of_a_kind(d1, d2, d3, d4, d5):
+        counts = Yatzy._counts((d1, d2, d3, d4, d5))
         for face, count in enumerate(counts, start=1):
             if count >= 4:
                 return face * 4
